@@ -60,6 +60,7 @@ L'assistant recherche les articles pertinents de l'ordonnance, puis un modèle d
   - signaler les renvois à d'autres lois (par ex. la LBA) ;
   - répondre exactement `Je ne trouve pas la réponse dans l'OBA-FINMA.` si aucun extrait ne traite du sujet.
 - `log(...)` ajoute une ligne à `journal.csv` : date, utilisateur Windows, question, réponse, articles sources, modèle. Le séparateur est `;` et l'encodage UTF-8 avec BOM, pour une ouverture directe dans Excel.
+- **Langue** : `language(question)` devine la langue de la question (français ou anglais) en comptant des mots courants ; par défaut, français. La réponse est toujours rédigée d'abord en français, avec le prompt validé. Pour une question en anglais, un second appel au LLM la traduit (`TRANSLATE`), et le message de repli est remplacé par la phrase fixe `I cannot find the answer in the AMLO-FINMA.` sans appel au modèle. Une question en anglais prend donc environ deux fois plus de temps.
 - `ask(question)` enchaîne `retrieve`, `generate` et `log`.
 
 ### Paramètres modifiables
@@ -121,7 +122,7 @@ Vérifier d'abord qu'Ollama tourne : la commande `ollama list` doit afficher `qw
 .\venv\Scripts\streamlit.exe run app.py
 ```
 
-Ouvrir ensuite <http://localhost:8501>, saisir la question et cliquer sur **Rechercher**. La réponse s'affiche avec les passages consultés et leur score.
+Ouvrir ensuite <http://localhost:8501>, saisir la question et cliquer sur **Search** (l'interface web est en anglais). La réponse s'affiche avec les passages consultés et leur score.
 
 **Terminal** :
 
@@ -145,8 +146,10 @@ Après une installation ou une modification, vérifier ces trois questions :
 | Question | Résultat attendu |
 |---|---|
 | Quand faut-il vérifier l'identité d'un client ? | Réponse citant notamment l'Art. 35 et/ou l'Art. 44. |
-| Qu'est-ce qu'une personne politiquement exposée ? | L'OBA-FINMA ne définit pas les PEP : la réponse doit signaler le renvoi à l'art. 2a LBA. |
+| Qu'est-ce qu'une personne politiquement exposée ? | La réponse dit que l'OBA-FINMA ne définit pas les PEP et cite l'Art. 13, sans se terminer par le message de repli. Le renvoi à l'art. 2a LBA est souhaitable mais pas garanti. |
 | Quel est le taux d'intérêt de la BNS ? | Exactement : `Je ne trouve pas la réponse dans l'OBA-FINMA.` |
+| What is a politically exposed person? | Réponse en anglais : l'AMLO-FINMA ne définit pas les PEP, renvoi à l'art. 2a AMLA. |
+| What is the SNB interest rate? | Exactement : `I cannot find the answer in the AMLO-FINMA.` |
 
 ### 3.6 Journal d'audit
 
