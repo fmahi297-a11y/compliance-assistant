@@ -1,0 +1,7 @@
+# Python virtual environment and bytecode
+venv/
+__pycache__/
+*.pyc
+
+# Audit log: contains user names, questions and answers -> never commit
+journal.csv

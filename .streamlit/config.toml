@@ -1,0 +1,7 @@
+[browser]
+# Streamlit sends usage statistics outside by default: turn them off
+gatherUsageStats = false
+
+[server]
+# UI reachable only from this computer
+address = "localhost"
